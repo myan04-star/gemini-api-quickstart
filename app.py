@@ -10,6 +10,7 @@ from werkzeug.utils import secure_filename
 from PIL import Image
 import io
 from dotenv import load_dotenv
+import json
 import os
 
 from google import genai
@@ -20,7 +21,7 @@ load_dotenv()
 ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg"}
 
 client = genai.Client(api_key=os.getenv("GOOGLE_API_KEY"))
-chat_session = client.chats.create(model="gemini-2.0-flash")
+chat_session = client.chats.create(model="gemini-3.8-flash")
 
 app = Flask(__name__, static_folder='static', template_folder='templates')
 
@@ -102,8 +103,9 @@ def stream():
             next_message = ""
 
         for chunk in response:
-            assistant_response_content += chunk.text
-            yield f"data: {chunk.text}\n\n"
+            if chunk.text:
+                assistant_response_content += chunk.text
+                yield f"data: {json.dumps(chunk.text)}\n\n"
 
     return Response(stream_with_context(generate()),
                     mimetype="text/event-stream")
