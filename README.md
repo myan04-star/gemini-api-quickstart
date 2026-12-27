@@ -72,3 +72,12 @@ $ flask run
 ```
 
 You should now be able to access the app from your browser at the following URL: [http://localhost:5000](http://localhost:5000)!
+
+## TAISE Visual Concept Explainer (`/taise`)
+
+Open [http://localhost:5000/taise](http://localhost:5000/taise) (or click **Visual Lab** in the top navigation bar) to explore the **TAISE Visual Concept Explainer**.
+
+- Enter any AI safety or trustworthy AI concept to get a plain-English explanation with a real-world analogy, 3 key takeaways, and a rendered Mermaid.js flowchart (with expandable source).
+- Optionally attach a study guide file (`.pdf`, `.txt`, or `.md`, up to 10 MB) to ground the response; uploaded files are read in memory only and never saved to disk.
+- Powered by the `POST /taise/explain` endpoint in `app.py`, with frontend rendering in `templates/taise.html` and `static/taise.js` (Markdown and Mermaid SVG output are sanitized with DOMPurify).
+
