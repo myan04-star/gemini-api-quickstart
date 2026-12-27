@@ -130,6 +130,12 @@ ENV/
 env.bak/
 venv.bak/
 
+# Study guides and local PDFs (never commit)
+*.pdf
+study_notes/
+study-notes/
+*.study.md
+
 # Spyder project settings
 .spyderproject
 .spyproject

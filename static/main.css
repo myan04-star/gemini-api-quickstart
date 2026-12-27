@@ -351,7 +351,7 @@ body::after {
 .main-content {
   display: flex;
   flex-direction: row;
-  height: 100vh;
+  height: calc(100vh - 52px);
   overflow: auto;
   align-items: stretch;
 }
@@ -392,4 +392,253 @@ body::after {
 #filesDivider {
   border-top: 1px solid #ececf1;
   width: 100%;
+}
+
+/* Shared Top Navigation */
+.top-nav {
+  height: 52px;
+  min-height: 52px;
+  padding: 0 20px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #dce3f0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+}
+
+.top-nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: bold;
+  font-size: 15px;
+  color: #202123;
+}
+
+.top-nav-brand img {
+  height: 20px;
+}
+
+.top-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.top-nav-links a {
+  text-decoration: none;
+  color: #353740;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 6px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.top-nav-links a:hover {
+  background-color: #eef3fc;
+  color: #1a73e8;
+}
+
+.top-nav-links a.active {
+  background-color: #e8f0fe;
+  color: #1a73e8;
+}
+
+/* TAISE Visual Concept Explainer */
+body.taise-body {
+  display: block;
+  overflow-y: auto;
+  background-color: #f6f8fc;
+  min-height: 100vh;
+}
+
+.taise-container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 28px 20px 60px;
+  box-sizing: border-box;
+}
+
+.taise-header h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  line-height: 36px;
+  color: #202123;
+}
+
+.taise-subtitle {
+  margin: 0 0 20px;
+  color: #555966;
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.taise-card {
+  background: #ffffff;
+  border: 1px solid #dce3f0;
+  border-radius: 10px;
+  padding: 20px 22px;
+  margin-bottom: 18px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+.taise-card h2 {
+  margin: 0 0 12px;
+  font-size: 18px;
+  color: #202123;
+}
+
+.taise-form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  max-width: none;
+  gap: 14px;
+}
+
+.taise-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.taise-field label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #353740;
+}
+
+.taise-field textarea {
+  width: 100%;
+  max-height: none;
+  margin: 0;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 22px;
+  resize: vertical;
+}
+
+.taise-field input[type="file"] {
+  font-size: 14px;
+}
+
+.taise-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.taise-submit-btn {
+  padding: 10px 18px;
+  color: #fff;
+  background-color: #1a73e8;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.taise-submit-btn:hover:not(:disabled) {
+  background-color: #1558b0;
+}
+
+.taise-submit-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.taise-status {
+  font-size: 14px;
+  color: #555966;
+}
+
+.taise-error {
+  background-color: #fdecea;
+  border: 1px solid #f5c2c0;
+  color: #9b1c1c;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 18px;
+  font-size: 14px;
+}
+
+.taise-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.taise-badge {
+  background-color: #e8f0fe;
+  color: #1a73e8;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.taise-explanation p {
+  margin: 0 0 10px;
+  font-size: 15px;
+  line-height: 24px;
+}
+
+.taise-explanation p:last-child {
+  margin-bottom: 0;
+}
+
+.taise-takeaways {
+  margin: 0;
+  padding-left: 22px;
+}
+
+.taise-takeaways li {
+  margin-bottom: 8px;
+  font-size: 15px;
+  line-height: 23px;
+}
+
+.taise-diagram {
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+  padding: 12px 0;
+}
+
+.taise-diagram svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.taise-diagram-fallback {
+  color: #8a5300;
+  background-color: #fff4e5;
+  border: 1px solid #ffd599;
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 14px;
+}
+
+.taise-mermaid-details {
+  margin-top: 10px;
+}
+
+.taise-mermaid-details summary {
+  cursor: pointer;
+  font-size: 13px;
+  color: #555966;
+}
+
+.taise-mermaid-details pre {
+  background-color: #f4f6fa;
+  padding: 10px 12px;
+  border-radius: 6px;
+  overflow-x: auto;
+  font-size: 13px;
 }

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TAISE Visual Concept Explainer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}" />
+</head>
+
+<body class="taise-body">
+  <nav class="top-nav">
+    <div class="top-nav-brand">
+      <img src="{{ url_for('static', filename='icon.png') }}" alt="Google Gemini Logo" />
+      <span>Gemini API Quickstart</span>
+    </div>
+    <div class="top-nav-links">
+      <a href="/">Chat</a>
+      <a href="/taise" class="active">Visual Lab</a>
+    </div>
+  </nav>
+
+  <main class="taise-container">
+    <header class="taise-header">
+      <h1>TAISE Visual Concept Explainer</h1>
+      <p class="taise-subtitle">
+        Type any AI safety or trustworthy AI concept (and optionally attach a PDF or text excerpt from your study guide) to get a plain-English analogy, 3 key takeaways, and a visual diagram.
+      </p>
+    </header>
+
+    <section class="taise-card">
+      <form id="taise-form" class="taise-form">
+        <div class="taise-field">
+          <label for="concept-input">Concept to explain</label>
+          <textarea
+            id="concept-input"
+            name="concept"
+            rows="2"
+            placeholder="e.g., Reward hacking, RLHF, Interpretability, Red-teaming, Prompt injection..."
+            required
+          ></textarea>
+        </div>
+
+        <div class="taise-field">
+          <label for="study-file-input">Optional study guide file (.pdf, .txt, or .md — read in memory only, never saved)</label>
+          <input
+            type="file"
+            id="study-file-input"
+            name="study_file"
+            accept=".pdf,.txt,.md,application/pdf,text/plain,text/markdown"
+          />
+        </div>
+
+        <div class="taise-actions">
+          <button type="submit" id="taise-submit-btn" class="taise-submit-btn">Explain &amp; Visualize</button>
+          <span id="taise-status" class="taise-status" aria-live="polite"></span>
+        </div>
+      </form>
+    </section>
+
+    <div id="taise-error" class="taise-error hidden" role="alert"></div>
+
+    <section id="taise-results" class="taise-results hidden">
+      <div class="taise-card">
+        <div class="taise-section-header">
+          <h2>Plain-English Explanation &amp; Analogy</h2>
+          <span id="taise-source-badge" class="taise-badge hidden"></span>
+        </div>
+        <div id="taise-explanation" class="taise-explanation"></div>
+      </div>
+
+      <div class="taise-card">
+        <h2>3 Key Takeaways</h2>
+        <ul id="taise-takeaways" class="taise-takeaways"></ul>
+      </div>
+
+      <div class="taise-card">
+        <h2>Visual Diagram</h2>
+        <div id="taise-diagram" class="taise-diagram"></div>
+        <details class="taise-mermaid-details">
+          <summary>View diagram source (Mermaid)</summary>
+          <pre><code id="taise-mermaid-source"></code></pre>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
+  <script src="{{ url_for('static', filename='taise.js') }}"></script>
+</body>
+
+</html>

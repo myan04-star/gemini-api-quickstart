@@ -8,6 +8,16 @@
 </head>
 
 <body>
+  <nav class="top-nav">
+    <div class="top-nav-brand">
+      <img src="{{ url_for('static', filename='icon.png') }}" alt="Google Gemini Logo" />
+      <span>Gemini API Quickstart</span>
+    </div>
+    <div class="top-nav-links">
+      <a href="/" class="active">Chat</a>
+      <a href="/taise">Visual Lab</a>
+    </div>
+  </nav>
   <div id="upload-banner">
     <!-- Success message will be inserted here -->
   </div>
